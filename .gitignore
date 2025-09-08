@@ -1,0 +1,13 @@
+# Python Virtual Environments
+crossguard_env/
+temp_env/
+venv/
+venv_crossguard/
+dataset/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Environment variables
+.env

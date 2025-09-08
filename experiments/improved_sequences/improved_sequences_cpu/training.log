@@ -1,0 +1,66 @@
+2025-08-06 15:03:20,386 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-06 15:03:20,387 - __main__ - INFO - Experiment directory: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/experiments/improved_sequences/improved_sequences_cpu
+2025-08-06 15:03:20,387 - __main__ - INFO - Arguments: {'data_path': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/dataset/cadets-e3', 'cache_path': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl', 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 50, 'batch_size': 8, 'gradient_accumulation_steps': 4, 'learning_rate': 0.001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/experiments/improved_sequences', 'experiment_name': 'improved_sequences_cpu', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': True, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cpu', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-06 15:03:20,387 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-06 15:03:20,388 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-06 15:03:20,388 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-06 15:03:20,388 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-06 15:03:20,392 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-06 15:03:20,393 - __main__ - INFO - Loading existing cache from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl
+2025-08-06 15:03:27,870 - __main__ - INFO - Training pairs: 756
+2025-08-06 15:03:27,871 - __main__ - INFO - Test graphs: 552
+2025-08-06 15:03:27,871 - __main__ - INFO - Test sequences: 552
+2025-08-06 15:03:27,871 - __main__ - INFO - Test labels: 552
+2025-08-06 15:03:27,872 - __main__ - INFO - Vocabulary size: 156
+2025-08-06 15:03:27,872 - __main__ - INFO - Step 2: Model configuration
+2025-08-06 15:03:27,872 - __main__ - INFO - Using batch_size=8 for time window training data
+2025-08-06 15:03:27,874 - __main__ - INFO - Step 3: Model initialization
+2025-08-06 15:03:28,008 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-06 15:03:28,009 - __main__ - INFO - TGN parameters: 227,888
+2025-08-06 15:03:28,010 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-06 15:03:28,010 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-06 15:03:28,011 - __main__ - INFO - Step 4: Data loader creation
+2025-08-06 15:03:28,011 - __main__ - INFO - Data loader info: {'train_size': 108, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-06 15:03:28,012 - __main__ - INFO - Step 5: Training setup
+2025-08-06 15:03:28,012 - __main__ - INFO - Vocab info set to model
+2025-08-06 15:03:28,026 - __main__ - INFO - Step 6: Training execution
+2025-08-06 15:03:28,026 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-06 15:03:28,027 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-06 15:03:28,029 - training.trainer - INFO - Training with 108 graph groups
+2025-08-06 15:03:46,191 - __main__ - ERROR - Training failed: index out of range in self
+2025-08-06 15:03:46,243 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 258, in main
+    training_history = trainer.train(
+                       ^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 387, in train
+    train_metrics = self.train_epoch(data_loader)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 139, in train_epoch
+    results = self.model.forward_batch(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 112, in forward_batch
+    combined_sequence_outputs = self.transformer_branch(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/transformer_branch.py", line 229, in forward
+    token_embeddings = self.token_embedding(masked_input_ids)  # [batch, seq_len, hidden_dim]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/sparse.py", line 190, in forward
+    return F.embedding(
+           ^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/functional.py", line 2551, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index out of range in self
+

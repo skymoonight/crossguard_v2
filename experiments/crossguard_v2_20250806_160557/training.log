@@ -1,0 +1,29 @@
+2025-08-06 16:05:57,593 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-06 16:05:57,593 - __main__ - INFO - Experiment directory: ./experiments/crossguard_v2_20250806_160557
+2025-08-06 16:05:57,593 - __main__ - INFO - Arguments: {'data_path': 'dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 50, 'batch_size': 16, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': None, 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'auto', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-06 16:05:57,594 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-06 16:05:57,594 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-06 16:05:57,594 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-06 16:05:57,594 - root - INFO - SequenceGenerator initialized with vocabulary size: 558
+2025-08-06 16:05:57,599 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-06 16:05:57,600 - __main__ - INFO - Loading existing cache from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-06 16:06:04,301 - __main__ - INFO - Training pairs: 756
+2025-08-06 16:06:04,303 - __main__ - INFO - Test graphs: 552
+2025-08-06 16:06:04,303 - __main__ - INFO - Test sequences: 552
+2025-08-06 16:06:04,304 - __main__ - INFO - Test labels: 552
+2025-08-06 16:06:04,304 - __main__ - INFO - Vocabulary size: 558
+2025-08-06 16:06:04,304 - __main__ - INFO - Step 2: Model configuration
+2025-08-06 16:06:04,304 - __main__ - INFO - Using batch_size=16 for time window training data
+2025-08-06 16:06:04,307 - __main__ - INFO - Step 3: Model initialization
+2025-08-06 16:06:04,422 - __main__ - INFO - Total parameters: 51,768,252
+2025-08-06 16:06:04,422 - __main__ - INFO - TGN parameters: 227,888
+2025-08-06 16:06:04,423 - __main__ - INFO - Transformer parameters: 47,869,178
+2025-08-06 16:06:04,423 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-06 16:06:04,423 - __main__ - INFO - Step 4: Data loader creation
+2025-08-06 16:06:04,424 - __main__ - INFO - Data loader info: {'train_size': 108, 'val_size': 0, 'test_size': 552, 'vocab_size': 558, 'max_seq_length': 512, 'security_features': 0}
+2025-08-06 16:06:04,424 - __main__ - INFO - Step 5: Training setup
+2025-08-06 16:06:04,424 - __main__ - INFO - Vocab info set to model
+2025-08-06 16:06:04,689 - __main__ - INFO - Step 6: Training execution
+2025-08-06 16:06:04,692 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-06 16:06:04,694 - training.trainer - INFO - Model parameters: 51,768,252
+2025-08-06 16:06:04,711 - training.trainer - INFO - Training with 108 graph groups

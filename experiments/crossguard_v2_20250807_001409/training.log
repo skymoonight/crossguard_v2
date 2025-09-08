@@ -1,0 +1,766 @@
+2025-08-07 00:14:09,634 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-07 00:14:09,635 - __main__ - INFO - Experiment directory: ./experiments/crossguard_v2_20250807_001409
+2025-08-07 00:14:09,635 - __main__ - INFO - Arguments: {'data_path': 'dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 50, 'batch_size': 16, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': None, 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'auto', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-07 00:14:09,635 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-07 00:14:09,635 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-07 00:14:09,635 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-07 00:14:09,636 - root - INFO - SequenceGenerator initialized with vocabulary size: 558
+2025-08-07 00:14:09,639 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-07 00:14:09,641 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-07 00:14:09,647 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-07 00:14:09,679 - root - INFO - Database tables created
+2025-08-07 00:14:09,679 - root - INFO - Database initialized successfully
+2025-08-07 00:14:10,589 - root - INFO - DB check: 69637 nodes, 7352612 events
+2025-08-07 00:14:10,589 - root - INFO - DB data already exists, skipping raw data processing
+2025-08-07 00:14:10,593 - root - INFO - Saved KAIROS checkpoint: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/checkpoints/kairos_preprocessing_checkpoint.json
+2025-08-07 00:14:10,593 - root - INFO - Building training graphs (1-hour time windows for days 2-4)
+2025-08-07 00:14:10,593 - root - INFO - Building KAIROS-style graphs for train mode
+2025-08-07 00:14:10,598 - root - INFO - Database tables created
+2025-08-07 00:14:10,599 - root - INFO - Database initialized successfully
+2025-08-07 00:14:10,663 - root - INFO - Loaded 69637 nodes from database
+2025-08-07 00:14:10,663 - root - INFO - Building 1-hour time windows for day 2
+2025-08-07 00:14:10,663 - root - INFO - Generating node features (first time - will be cached)
+2025-08-07 00:14:10,663 - root - INFO - Generating node features
+2025-08-07 00:14:11,853 - root - INFO - Generated features for 69637 nodes
+2025-08-07 00:14:11,856 - root - INFO - Node features cached successfully for 69637 nodes
+2025-08-07 00:14:20,756 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:20,955 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:21,133 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:21,355 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:21,535 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:21,726 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:21,905 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:22,103 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:22,284 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:22,483 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:22,737 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:22,936 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:22,968 - root - INFO - Day 2: generated 12 time windows
+2025-08-07 00:14:22,969 - root - INFO - Building 1-hour time windows for day 3
+2025-08-07 00:14:22,969 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:23,949 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:24,243 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:24,431 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:24,630 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:24,810 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:25,006 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:25,186 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:25,384 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:25,572 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:25,771 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:25,961 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:26,161 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:26,340 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:26,549 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:26,733 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:26,929 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:27,111 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:27,317 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:27,512 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:27,709 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:27,892 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:28,093 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:28,287 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:28,490 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:28,695 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:28,893 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:29,095 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:29,301 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:29,484 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:29,693 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:29,881 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:30,087 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:30,271 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:30,477 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:30,661 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:30,878 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:31,129 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:31,331 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:31,514 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:31,710 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:31,890 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:32,084 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:32,260 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:32,461 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:32,642 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:32,843 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:33,025 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:33,249 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:33,390 - root - INFO - Day 3: generated 48 time windows
+2025-08-07 00:14:33,391 - root - INFO - Building 1-hour time windows for day 4
+2025-08-07 00:14:33,391 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:33,541 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:33,737 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:33,915 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:34,108 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:34,286 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:34,483 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:34,672 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:34,872 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:35,054 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:35,253 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:35,430 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:35,624 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:35,803 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:36,000 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:36,182 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:36,376 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:36,556 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:36,748 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:36,931 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:37,138 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:37,325 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:37,527 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:37,710 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:37,922 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:38,109 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:38,313 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:38,494 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:38,695 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:38,894 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:39,100 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:39,287 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:39,503 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:39,703 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:39,918 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:40,125 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:40,326 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:40,513 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:40,709 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:40,893 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:41,118 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:41,307 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:41,509 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:41,698 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:41,901 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:42,096 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:42,297 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:42,477 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:42,719 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:42,903 - root - INFO - Day 4: generated 48 time windows
+2025-08-07 00:14:42,903 - root - INFO - Total training time windows: 108
+2025-08-07 00:14:42,916 - root - INFO - Saved KAIROS checkpoint: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/checkpoints/kairos_preprocessing_checkpoint.json
+2025-08-07 00:14:42,916 - root - INFO - Training graphs completed: 108 time window graphs
+2025-08-07 00:14:42,916 - root - INFO - Building testing graphs (15-minute sliding windows for days 6-7)
+2025-08-07 00:14:42,916 - root - INFO - Building KAIROS-style graphs for test mode
+2025-08-07 00:14:42,922 - root - INFO - Database tables created
+2025-08-07 00:14:42,922 - root - INFO - Database initialized successfully
+2025-08-07 00:14:42,977 - root - INFO - Loaded 69637 nodes from database
+2025-08-07 00:14:42,977 - root - INFO - Building sliding windows for test day 6
+2025-08-07 00:14:42,977 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:43,133 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:43,307 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:43,495 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:43,681 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:43,867 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:44,034 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:44,208 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:44,372 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:44,541 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:44,709 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:44,892 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:45,063 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:45,228 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:45,398 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:45,620 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:45,812 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:45,995 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:46,159 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:46,361 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:46,526 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:46,693 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:46,860 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:47,037 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:47,204 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:47,373 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:47,543 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:47,731 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:47,920 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:48,104 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:48,269 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:48,443 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:48,607 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:48,774 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:48,939 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:49,131 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:49,298 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:49,469 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:49,643 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:49,835 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:50,025 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:50,210 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:50,375 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:50,543 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:50,708 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:50,896 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:51,062 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:51,228 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:51,396 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:51,564 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:51,732 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:51,921 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:52,108 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:52,292 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:52,456 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:52,618 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:52,786 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:52,949 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:53,114 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:53,278 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:53,448 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:53,612 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:53,785 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:53,980 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:54,165 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:54,349 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:54,518 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:54,681 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:54,847 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:55,017 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:55,189 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:55,357 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:55,526 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:55,692 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:55,862 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:56,045 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:57,056 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:57,239 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:57,405 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:57,572 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:57,741 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:57,906 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:58,077 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:58,244 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:58,409 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:58,573 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:58,741 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:58,928 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:59,115 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:59,305 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:59,479 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:59,649 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:59,816 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:14:59,985 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:00,150 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:00,341 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:00,507 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:00,675 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:00,843 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:01,027 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:01,216 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:01,401 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:01,572 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:01,737 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:01,903 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:02,072 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:02,242 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:02,418 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:02,587 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:02,762 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:02,939 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:03,145 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:03,337 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:03,524 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:03,698 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:03,865 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:04,036 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:04,205 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:04,377 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:04,549 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:04,714 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:04,884 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:05,053 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:05,241 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:05,430 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:05,614 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:05,813 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:05,986 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:06,170 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:06,341 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:06,524 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:06,701 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:06,920 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:07,140 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:07,356 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:07,561 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:07,760 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:07,950 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:08,116 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:08,286 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:08,456 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:08,624 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:08,789 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:08,957 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:09,128 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:09,296 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:09,458 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:12,528 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:12,684 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:12,850 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:13,048 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:13,254 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:13,451 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:13,641 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:13,818 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:13,997 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:14,227 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:14,445 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:14,656 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:14,841 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:15,030 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:15,235 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:15,428 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:15,627 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:15,819 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:16,015 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:16,197 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:16,380 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:16,562 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:16,736 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:16,909 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:17,083 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:17,273 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:17,460 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:17,659 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:17,859 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:18,060 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:18,264 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:18,448 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:18,625 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:18,800 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:18,974 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:19,154 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:19,341 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:19,585 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:19,845 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:20,091 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:20,317 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:20,549 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:20,798 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:21,074 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:21,345 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:21,621 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:21,891 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:22,136 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:22,349 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:22,524 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:22,700 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:22,874 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:23,064 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:23,255 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:23,454 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:23,631 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:23,808 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:23,989 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:24,167 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:24,349 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:24,525 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:24,699 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:24,870 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:25,044 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:25,246 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:25,457 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:25,701 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:25,930 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:26,141 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:26,313 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:26,481 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:26,648 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:26,820 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:27,002 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:27,181 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:27,358 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:27,559 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:27,753 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:27,943 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:28,111 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:28,280 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:28,467 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:28,683 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:28,921 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:29,167 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:29,396 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:30,416 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:30,586 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:30,776 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:30,963 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:31,152 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:31,323 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:31,496 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:31,663 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:31,832 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:32,016 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:32,183 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:32,350 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:32,519 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:32,706 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:32,909 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:33,103 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:33,289 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:33,491 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:33,673 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:33,842 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:34,015 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:34,187 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:34,364 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:34,543 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:34,730 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:34,916 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:35,112 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:35,303 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:35,494 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:35,684 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:35,958 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:36,230 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:36,478 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:36,650 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:36,670 - root - INFO - Built 266 sliding windows for day 6
+2025-08-07 00:15:36,670 - root - INFO - Test day 6: 266 windows
+2025-08-07 00:15:36,671 - root - INFO - Building sliding windows for test day 7
+2025-08-07 00:15:36,671 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:36,826 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:37,024 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:37,239 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:37,458 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:37,671 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:37,838 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:38,008 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:38,181 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:38,355 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:38,528 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:38,696 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:38,863 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:39,032 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:39,200 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:39,394 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:39,582 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:39,774 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:39,942 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:40,112 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:40,278 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:40,456 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:40,627 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:40,799 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:40,973 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:41,149 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:41,324 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:41,518 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:41,711 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:41,899 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:42,068 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:42,240 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:42,410 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:42,588 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:42,759 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:42,924 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:43,090 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:43,255 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:43,442 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:43,635 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:43,821 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:44,003 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:44,169 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:44,339 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:44,509 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:44,673 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:44,842 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:45,013 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:45,184 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:45,354 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:45,526 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:45,715 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:45,904 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:46,093 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:46,260 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:46,426 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:46,619 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:46,794 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:46,963 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:47,131 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:47,295 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:47,467 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:47,644 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:47,850 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:48,040 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:48,238 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:48,410 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:48,585 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:48,758 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:48,930 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:49,112 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:49,282 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:49,453 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:49,619 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:49,789 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:49,978 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:50,167 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:50,356 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:50,525 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:50,695 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:50,880 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:51,045 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:51,214 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:51,385 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:51,552 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:51,724 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:51,896 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:52,091 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:52,286 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:52,479 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:52,647 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:52,830 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:53,008 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:53,182 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:53,350 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:53,517 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:53,682 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:53,849 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:54,021 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:54,215 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:54,404 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:54,591 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:54,760 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:54,930 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:55,104 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:55,276 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:55,449 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:55,623 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:55,792 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:55,965 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:56,143 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:56,335 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:56,527 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:56,717 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:56,898 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:57,070 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:57,243 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:57,417 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:57,585 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:57,753 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:57,916 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:58,086 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:58,257 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:58,455 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:58,681 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:58,959 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:59,217 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:59,448 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:59,622 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:59,791 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:15:59,970 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:00,152 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:00,337 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:00,550 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:00,802 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:01,072 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:01,307 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:01,501 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:01,681 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:01,873 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:02,062 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:02,252 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:02,434 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:02,615 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:03,644 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:03,821 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:04,007 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:04,214 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:04,465 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:04,742 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:04,995 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:05,255 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:05,536 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:05,815 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:06,050 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:06,283 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:06,496 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:06,801 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:06,984 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:07,188 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:07,382 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:07,577 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:07,743 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:07,909 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:08,089 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:08,265 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:08,439 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:08,611 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:08,782 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:08,959 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:09,140 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:09,345 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:09,545 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:09,745 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:09,922 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:10,103 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:10,288 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:10,461 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:10,646 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:10,830 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:11,010 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:11,187 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:11,365 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:11,567 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:11,767 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:11,963 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:12,139 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:12,312 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:12,494 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:12,674 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:12,857 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:13,039 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:13,229 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:13,445 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:13,678 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:13,919 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:14,122 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:14,312 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:14,496 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:14,666 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:14,837 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:15,006 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:15,176 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:15,343 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:15,547 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:15,808 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:16,102 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:16,449 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:16,711 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:16,942 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:17,129 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:17,409 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:17,692 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:17,959 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:18,170 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:18,373 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:18,570 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:18,746 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:18,917 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:19,118 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:19,314 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:19,511 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:19,697 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:19,929 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:20,156 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:20,395 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:20,562 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:20,731 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:20,899 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:21,065 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:21,235 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:21,430 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:21,622 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:21,818 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:21,995 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:22,167 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:22,334 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:22,507 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:22,677 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:22,847 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:23,027 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:23,212 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:23,405 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:23,599 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:23,802 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:24,039 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:24,296 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:24,535 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:24,727 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:24,898 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:25,067 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:25,234 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:25,400 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:25,568 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:25,741 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:25,932 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:26,124 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:26,309 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:26,481 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:26,652 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:26,825 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:27,004 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:27,175 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:27,339 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:27,516 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:27,693 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:27,865 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:28,064 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:28,261 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:28,455 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:28,634 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:28,817 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:29,000 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:29,198 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:29,371 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:29,562 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:29,744 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:29,923 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:30,111 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:30,312 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:30,507 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:30,695 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:30,872 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:31,051 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:31,221 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:31,429 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:31,678 - root - INFO - Using cached node features for 69637 nodes
+2025-08-07 00:16:31,764 - root - INFO - Built 286 sliding windows for day 7
+2025-08-07 00:16:31,764 - root - INFO - Test day 7: 286 windows
+2025-08-07 00:16:31,765 - root - INFO - Built 552 testing graphs
+2025-08-07 00:16:31,778 - root - INFO - Saved KAIROS checkpoint: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/checkpoints/kairos_preprocessing_checkpoint.json
+2025-08-07 00:16:31,778 - root - INFO - Testing graphs completed: 552 graphs
+2025-08-07 00:16:31,778 - root - INFO - Generating training data with graph-sequence pairs
+2025-08-07 00:16:31,780 - root - WARNING - Failed to load node metadata: [Errno 2] No such file or directory: '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/node_features.pkl'
+2025-08-07 00:16:33,729 - root - INFO - Processed 10/108 time window graphs, generated 70 graph-sequence pairs so far
+2025-08-07 00:16:36,692 - root - INFO - Processed 20/108 time window graphs, generated 140 graph-sequence pairs so far
+2025-08-07 00:16:38,426 - root - INFO - Processed 30/108 time window graphs, generated 210 graph-sequence pairs so far
+2025-08-07 00:16:40,354 - root - INFO - Processed 40/108 time window graphs, generated 280 graph-sequence pairs so far
+2025-08-07 00:16:42,612 - root - INFO - Processed 50/108 time window graphs, generated 350 graph-sequence pairs so far
+2025-08-07 00:16:44,765 - root - INFO - Processed 60/108 time window graphs, generated 420 graph-sequence pairs so far
+2025-08-07 00:16:46,381 - root - INFO - Processed 70/108 time window graphs, generated 490 graph-sequence pairs so far
+2025-08-07 00:16:48,060 - root - INFO - Processed 80/108 time window graphs, generated 560 graph-sequence pairs so far
+2025-08-07 00:16:50,054 - root - INFO - Processed 90/108 time window graphs, generated 630 graph-sequence pairs so far
+2025-08-07 00:16:52,291 - root - INFO - Processed 100/108 time window graphs, generated 700 graph-sequence pairs so far
+2025-08-07 00:16:54,555 - root - INFO - Saved KAIROS checkpoint: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/checkpoints/kairos_preprocessing_checkpoint.json
+2025-08-07 00:16:54,555 - root - INFO - Training data completed: 756 total graph-sequence pairs from 108 time window graphs
+2025-08-07 00:16:54,555 - root - INFO - Generating testing sequences
+2025-08-07 00:16:57,359 - root - INFO - Testing sequence 50/552 generated
+2025-08-07 00:17:00,209 - root - INFO - Testing sequence 100/552 generated
+2025-08-07 00:17:03,365 - root - INFO - Testing sequence 150/552 generated
+2025-08-07 00:17:11,268 - root - INFO - Testing sequence 200/552 generated
+2025-08-07 00:17:15,726 - root - INFO - Testing sequence 250/552 generated
+2025-08-07 00:17:19,815 - root - INFO - Testing sequence 300/552 generated
+2025-08-07 00:17:22,602 - root - INFO - Testing sequence 350/552 generated
+2025-08-07 00:17:26,823 - root - INFO - Testing sequence 400/552 generated
+2025-08-07 00:17:32,793 - root - INFO - Testing sequence 450/552 generated
+2025-08-07 00:17:39,414 - root - INFO - Testing sequence 500/552 generated
+2025-08-07 00:17:44,190 - root - INFO - Testing sequence 550/552 generated
+2025-08-07 00:17:44,708 - root - INFO - Saved KAIROS checkpoint: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/checkpoints/kairos_preprocessing_checkpoint.json
+2025-08-07 00:17:44,708 - root - INFO - Testing sequences completed: 552 sequences
+2025-08-07 00:17:44,708 - root - INFO - Creating time window-based dataset
+2025-08-07 00:17:44,709 - root - INFO - Creating time window-based dataset
+2025-08-07 00:17:44,718 - root - INFO - Time window dataset created: 756 train pairs, 552 test graphs
+2025-08-07 00:17:44,719 - root - INFO - Saving final dataset to cache
+2025-08-07 00:17:51,065 - root - INFO - Cached data saved to /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-07 00:17:51,071 - root - INFO - KAIROS preprocessing checkpoint cleared
+2025-08-07 00:17:51,071 - root - INFO - KAIROS-style preprocessing complete: 108 train, 552 test
+2025-08-07 00:17:51,077 - __main__ - INFO - Training pairs: 756
+2025-08-07 00:17:51,078 - __main__ - INFO - Test graphs: 552
+2025-08-07 00:17:51,078 - __main__ - INFO - Test sequences: 552
+2025-08-07 00:17:51,078 - __main__ - INFO - Test labels: 552
+2025-08-07 00:17:51,079 - __main__ - INFO - Vocabulary size: 558
+2025-08-07 00:17:51,079 - __main__ - INFO - Step 2: Model configuration
+2025-08-07 00:17:51,079 - __main__ - INFO - Using batch_size=16 for time window training data
+2025-08-07 00:17:51,081 - __main__ - INFO - Step 3: Model initialization
+2025-08-07 00:17:51,339 - __main__ - INFO - Total parameters: 51,768,252
+2025-08-07 00:17:51,339 - __main__ - INFO - TGN parameters: 227,888
+2025-08-07 00:17:51,340 - __main__ - INFO - Transformer parameters: 47,869,178
+2025-08-07 00:17:51,340 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-07 00:17:51,340 - __main__ - INFO - Step 4: Data loader creation
+2025-08-07 00:17:51,341 - __main__ - INFO - Data loader info: {'train_size': 108, 'val_size': 0, 'test_size': 552, 'vocab_size': 558, 'max_seq_length': 512, 'security_features': 0}
+2025-08-07 00:17:51,341 - __main__ - INFO - Step 5: Training setup
+2025-08-07 00:17:51,341 - __main__ - INFO - Vocab info set to model
+2025-08-07 00:17:51,605 - __main__ - INFO - Step 6: Training execution
+2025-08-07 00:17:51,605 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-07 00:17:51,605 - training.trainer - INFO - Model parameters: 51,768,252
+2025-08-07 00:17:51,607 - training.trainer - INFO - Training with 108 graph groups

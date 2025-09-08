@@ -1,0 +1,69 @@
+2025-08-07 13:45:39,360 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-07 13:45:39,360 - __main__ - INFO - Experiment directory: ./experiments/background_20250807_134534/crossguard_v2_20250807_134539
+2025-08-07 13:45:39,360 - __main__ - INFO - Arguments: {'data_path': '/home/user/Desktop/DARPA/CADETS_E3/data/trace/cdm', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 10, 'batch_size': 16, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments/background_20250807_134534', 'experiment_name': None, 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'auto', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-07 13:45:39,361 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-07 13:45:39,361 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-07 13:45:39,361 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-07 13:45:39,361 - root - INFO - SequenceGenerator initialized with vocabulary size: 558
+2025-08-07 13:45:39,365 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-07 13:45:39,366 - __main__ - INFO - Loading existing cache from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-07 13:45:47,734 - __main__ - INFO - Training pairs: 756
+2025-08-07 13:45:47,736 - __main__ - INFO - Test graphs: 552
+2025-08-07 13:45:47,736 - __main__ - INFO - Test sequences: 552
+2025-08-07 13:45:47,736 - __main__ - INFO - Test labels: 552
+2025-08-07 13:45:47,737 - __main__ - INFO - Vocabulary size: 558
+2025-08-07 13:45:47,737 - __main__ - INFO - Step 2: Model configuration
+2025-08-07 13:45:47,737 - __main__ - INFO - Using batch_size=16 for time window training data
+2025-08-07 13:45:47,739 - __main__ - INFO - Step 3: Model initialization
+2025-08-07 13:45:47,850 - __main__ - INFO - Total parameters: 51,768,252
+2025-08-07 13:45:47,851 - __main__ - INFO - TGN parameters: 227,888
+2025-08-07 13:45:47,851 - __main__ - INFO - Transformer parameters: 47,869,178
+2025-08-07 13:45:47,851 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-07 13:45:47,852 - __main__ - INFO - Step 4: Data loader creation
+2025-08-07 13:45:47,852 - __main__ - INFO - Data loader info: {'train_size': 108, 'val_size': 0, 'test_size': 552, 'vocab_size': 558, 'max_seq_length': 512, 'security_features': 0}
+2025-08-07 13:45:47,853 - __main__ - INFO - Step 5: Training setup
+2025-08-07 13:45:48,042 - __main__ - INFO - Vocab info set to model
+2025-08-07 13:45:48,043 - __main__ - INFO - Step 6: Training execution
+2025-08-07 13:45:48,043 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-07 13:45:48,044 - training.trainer - INFO - Model parameters: 51,768,252
+2025-08-07 13:45:48,045 - training.trainer - INFO - Training with 108 graph groups
+2025-08-07 16:15:44,147 - training.trainer - INFO - Epoch 0
+2025-08-07 16:15:44,150 - training.trainer - INFO - Train - Total: nan, Recon: 0.0000, Consist: 0.6458
+2025-08-07 16:15:44,151 - training.trainer - INFO - Val   - Total: 0.0000, Recon: 0.0000, Threshold: 0.5000
+2025-08-07 16:15:44,153 - training.trainer - WARNING - Monitor loss is NaN/Inf: nan, skipping best model update
+2025-08-07 16:15:44,154 - training.trainer - INFO - Training with 108 graph groups
+2025-08-07 18:51:13,764 - training.trainer - INFO - Epoch 1
+2025-08-07 18:51:13,802 - training.trainer - INFO - Train - Total: nan, Recon: 0.0000, Consist: 0.6446
+2025-08-07 18:51:13,830 - training.trainer - INFO - Val   - Total: 0.0000, Recon: 0.0000, Threshold: 0.5000
+2025-08-07 18:51:13,836 - training.trainer - WARNING - Monitor loss is NaN/Inf: nan, skipping best model update
+2025-08-07 18:51:13,838 - training.trainer - INFO - Training with 108 graph groups
+2025-08-07 21:22:37,638 - training.trainer - INFO - Epoch 2
+2025-08-07 21:22:37,641 - training.trainer - INFO - Train - Total: nan, Recon: 0.0000, Consist: 0.6446
+2025-08-07 21:22:37,655 - training.trainer - INFO - Val   - Total: 0.0000, Recon: 0.0000, Threshold: 0.5000
+2025-08-07 21:22:37,670 - training.trainer - WARNING - Monitor loss is NaN/Inf: nan, skipping best model update
+2025-08-07 21:22:37,691 - training.trainer - INFO - Training with 108 graph groups
+2025-08-07 23:52:06,205 - training.trainer - INFO - Epoch 3
+2025-08-07 23:52:06,207 - training.trainer - INFO - Train - Total: nan, Recon: 0.0000, Consist: 0.6453
+2025-08-07 23:52:06,208 - training.trainer - INFO - Val   - Total: 0.0000, Recon: 0.0000, Threshold: 0.5000
+2025-08-07 23:52:06,208 - training.trainer - WARNING - Monitor loss is NaN/Inf: nan, skipping best model update
+2025-08-07 23:52:06,209 - training.trainer - INFO - Training with 108 graph groups
+2025-08-08 02:21:00,213 - training.trainer - INFO - Epoch 4
+2025-08-08 02:21:00,226 - training.trainer - INFO - Train - Total: nan, Recon: 0.0000, Consist: 0.6451
+2025-08-08 02:21:00,251 - training.trainer - INFO - Val   - Total: 0.0000, Recon: 0.0000, Threshold: 0.5000
+2025-08-08 02:21:00,274 - training.trainer - WARNING - Monitor loss is NaN/Inf: nan, skipping best model update
+2025-08-08 02:21:00,287 - training.trainer - INFO - Training with 108 graph groups
+2025-08-08 04:49:50,467 - training.trainer - INFO - Epoch 5
+2025-08-08 04:49:50,469 - training.trainer - INFO - Train - Total: nan, Recon: 0.0000, Consist: 0.6454
+2025-08-08 04:49:50,477 - training.trainer - INFO - Val   - Total: 0.0000, Recon: 0.0000, Threshold: 0.5000
+2025-08-08 04:49:50,530 - training.trainer - WARNING - Monitor loss is NaN/Inf: nan, skipping best model update
+2025-08-08 04:49:50,532 - training.trainer - INFO - Training with 108 graph groups
+2025-08-08 07:19:53,190 - training.trainer - INFO - Epoch 6
+2025-08-08 07:19:53,213 - training.trainer - INFO - Train - Total: nan, Recon: 0.0000, Consist: 0.6444
+2025-08-08 07:19:53,241 - training.trainer - INFO - Val   - Total: 0.0000, Recon: 0.0000, Threshold: 0.5000
+2025-08-08 07:19:53,260 - training.trainer - WARNING - Monitor loss is NaN/Inf: nan, skipping best model update
+2025-08-08 07:19:53,261 - training.trainer - INFO - Training with 108 graph groups
+2025-08-08 09:48:52,521 - training.trainer - INFO - Epoch 7
+2025-08-08 09:48:52,523 - training.trainer - INFO - Train - Total: nan, Recon: 0.0000, Consist: 0.5876
+2025-08-08 09:48:52,524 - training.trainer - INFO - Val   - Total: 0.0000, Recon: 0.0000, Threshold: 0.5000
+2025-08-08 09:48:52,526 - training.trainer - WARNING - Monitor loss is NaN/Inf: nan, skipping best model update
+2025-08-08 09:48:52,527 - training.trainer - INFO - Training with 108 graph groups

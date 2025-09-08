@@ -1,0 +1,1184 @@
+2025-08-04 11:14:39,597 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-04 11:14:39,598 - __main__ - INFO - Experiment directory: ./experiments/time_window_30min
+2025-08-04 11:14:39,598 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': 'time_window_30min', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cuda', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-04 11:14:39,598 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-04 11:14:39,598 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 11:14:39,598 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-04 11:14:39,599 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-04 11:14:39,603 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-04 11:14:39,603 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-04 11:14:39,606 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 11:14:39,749 - root - INFO - Database tables created
+2025-08-04 11:14:39,749 - root - INFO - Database initialized successfully
+2025-08-04 11:14:40,798 - root - INFO - DB check: 69637 nodes, 7352612 events
+2025-08-04 11:14:40,798 - root - INFO - DB data already exists, skipping raw data processing
+2025-08-04 11:14:40,802 - root - INFO - Saved KAIROS checkpoint: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/checkpoints/kairos_preprocessing_checkpoint.json
+2025-08-04 11:14:40,803 - root - INFO - Building training graphs (1-hour time windows for days 2-4)
+2025-08-04 11:14:40,803 - root - INFO - Building KAIROS-style graphs for train mode
+2025-08-04 11:14:40,808 - root - INFO - Database tables created
+2025-08-04 11:14:40,809 - root - INFO - Database initialized successfully
+2025-08-04 11:14:40,874 - root - INFO - Loaded 69637 nodes from database
+2025-08-04 11:14:40,874 - root - INFO - Building 1-hour time windows for day 2
+2025-08-04 11:14:40,875 - root - INFO - Generating node features (first time - will be cached)
+2025-08-04 11:14:40,875 - root - INFO - Generating node features
+2025-08-04 11:14:42,022 - root - INFO - Generated features for 69637 nodes
+2025-08-04 11:14:42,025 - root - INFO - Node features cached successfully for 69637 nodes
+2025-08-04 11:14:50,861 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:51,508 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:51,686 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:51,872 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:52,050 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:52,240 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:52,419 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:52,628 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:52,801 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:53,004 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:53,247 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:53,446 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:53,478 - root - INFO - Day 2: generated 12 time windows
+2025-08-04 11:14:53,483 - root - INFO - Building 1-hour time windows for day 3
+2025-08-04 11:14:53,483 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:53,645 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:53,939 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:54,114 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:54,304 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:54,510 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:54,701 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:54,883 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:55,082 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:55,259 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:55,454 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:55,678 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:55,874 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:56,051 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:56,250 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:56,427 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:56,623 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:56,801 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:57,001 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:57,194 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:57,391 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:57,568 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:57,795 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:57,986 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:58,185 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:58,378 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:58,577 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:58,758 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:58,960 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:59,144 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:59,352 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:59,540 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:59,737 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:14:59,918 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:00,122 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:00,303 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:00,511 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:00,768 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:00,967 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:01,146 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:01,336 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:01,534 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:01,726 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:01,906 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:02,102 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:02,281 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:02,490 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:02,666 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:02,887 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:03,027 - root - INFO - Day 3: generated 48 time windows
+2025-08-04 11:15:03,027 - root - INFO - Building 1-hour time windows for day 4
+2025-08-04 11:15:03,028 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:03,179 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:03,376 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:03,558 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:03,746 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:03,919 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:04,110 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:04,287 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:04,479 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:04,653 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:04,842 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:05,019 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:05,217 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:05,396 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:05,591 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:05,766 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:05,961 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:06,140 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:06,345 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:06,520 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:06,756 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:06,940 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:07,145 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:07,327 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:07,567 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:07,753 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:07,945 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:08,126 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:08,324 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:08,521 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:08,719 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:08,907 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:09,113 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:10,338 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:10,551 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:10,754 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:10,955 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:11,138 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:11,344 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:11,524 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:11,721 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:11,901 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:12,103 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:12,282 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:12,478 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:12,665 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:12,861 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:13,044 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:13,286 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:13,467 - root - INFO - Day 4: generated 48 time windows
+2025-08-04 11:15:13,468 - root - INFO - Total training time windows: 108
+2025-08-04 11:15:13,480 - root - INFO - Saved KAIROS checkpoint: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/checkpoints/kairos_preprocessing_checkpoint.json
+2025-08-04 11:15:13,480 - root - INFO - Training graphs completed: 108 time window graphs
+2025-08-04 11:15:13,480 - root - INFO - Building testing graphs (15-minute sliding windows for days 6-7)
+2025-08-04 11:15:13,481 - root - INFO - Building KAIROS-style graphs for test mode
+2025-08-04 11:15:13,487 - root - INFO - Database tables created
+2025-08-04 11:15:13,488 - root - INFO - Database initialized successfully
+2025-08-04 11:15:13,555 - root - INFO - Loaded 69637 nodes from database
+2025-08-04 11:15:13,555 - root - INFO - Building sliding windows for test day 6
+2025-08-04 11:15:13,555 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:13,723 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:13,918 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:14,099 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:14,286 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:14,465 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:14,626 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:14,796 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:14,957 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:15,117 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:15,280 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:15,444 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:15,609 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:15,767 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:15,928 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:16,111 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:16,300 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:16,481 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:16,643 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:16,806 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:16,971 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:17,139 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:17,307 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:17,472 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:17,638 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:17,803 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:17,966 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:18,147 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:18,329 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:18,506 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:18,692 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:18,853 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:19,015 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:19,174 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:19,337 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:19,503 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:19,661 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:19,823 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:19,985 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:20,171 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:20,361 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:20,546 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:20,707 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:20,870 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:21,033 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:21,193 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:21,355 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:21,518 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:21,682 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:21,843 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:22,006 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:22,182 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:22,364 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:22,540 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:22,714 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:22,873 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:23,034 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:23,196 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:23,358 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:23,518 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:23,677 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:23,835 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:24,015 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:24,197 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:24,382 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:24,565 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:24,725 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:24,925 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:25,087 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:25,246 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:25,437 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:25,597 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:25,755 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:25,913 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:26,082 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:26,261 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:26,441 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:26,613 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:26,778 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:26,939 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:27,101 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:27,260 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:27,422 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:27,586 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:27,749 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:27,914 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:28,080 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:28,260 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:28,444 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:28,625 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:28,786 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:28,948 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:29,109 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:29,274 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:29,435 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:29,596 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:29,769 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:29,928 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:30,099 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:30,283 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:30,466 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:30,646 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:30,813 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:30,975 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:31,142 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:31,335 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:31,500 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:31,663 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:31,828 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:31,999 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:32,196 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:32,387 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:32,574 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:32,759 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:32,921 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:33,084 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:33,247 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:33,448 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:33,609 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:33,774 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:33,935 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:34,096 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:34,257 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:34,443 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:34,628 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:34,810 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:34,981 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:35,153 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:35,316 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:35,484 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:35,662 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:35,833 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:36,048 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:36,278 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:36,502 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:36,690 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:36,893 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:37,077 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:37,239 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:37,400 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:37,562 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:37,725 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:37,884 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:38,047 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:38,211 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:38,374 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:38,537 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:41,491 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:41,643 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:41,808 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:41,985 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:42,183 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:42,378 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:43,592 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:43,759 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:43,933 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:44,135 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:44,341 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:44,546 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:44,719 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:44,903 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:45,096 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:45,282 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:45,481 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:45,668 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:45,851 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:46,031 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:46,214 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:46,393 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:46,561 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:46,735 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:46,916 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:47,122 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:47,307 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:47,494 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:47,694 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:47,893 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:48,097 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:48,274 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:48,450 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:48,628 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:48,803 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:48,973 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:49,160 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:49,393 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:49,648 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:49,888 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:50,109 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:50,331 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:50,574 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:50,849 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:51,107 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:51,377 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:51,642 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:51,884 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:52,102 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:52,271 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:52,437 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:52,604 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:52,792 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:52,974 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:53,190 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:53,361 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:53,533 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:53,705 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:53,877 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:54,078 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:54,250 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:54,413 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:54,579 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:54,747 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:54,937 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:55,137 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:55,377 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:55,595 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:55,792 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:55,962 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:56,127 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:56,294 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:56,459 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:56,630 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:56,801 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:56,972 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:57,166 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:57,357 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:57,545 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:57,707 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:57,874 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:58,066 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:58,268 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:58,497 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:58,760 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:58,968 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:59,148 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:59,313 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:59,491 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:59,673 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:15:59,860 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:00,025 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:00,190 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:00,361 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:00,528 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:00,699 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:00,869 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:01,037 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:01,216 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:01,391 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:01,578 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:01,780 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:02,003 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:02,165 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:02,329 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:02,492 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:02,665 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:02,840 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:03,006 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:03,180 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:03,357 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:03,541 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:03,727 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:03,915 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:04,096 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:04,285 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:04,569 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:04,837 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:05,072 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:05,233 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:05,254 - root - INFO - Built 266 sliding windows for day 6
+2025-08-04 11:16:05,254 - root - INFO - Test day 6: 266 windows
+2025-08-04 11:16:05,255 - root - INFO - Building sliding windows for test day 7
+2025-08-04 11:16:05,255 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:05,400 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:05,567 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:05,781 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:05,998 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:06,203 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:06,367 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:06,531 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:06,694 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:06,894 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:07,059 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:07,222 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:07,386 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:07,552 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:07,721 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:07,935 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:08,145 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:08,330 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:08,491 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:08,682 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:08,846 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:09,013 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:09,177 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:09,335 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:09,502 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:09,669 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:09,836 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:10,027 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:10,209 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:10,390 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:10,553 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:10,725 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:10,890 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:11,056 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:11,221 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:11,412 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:11,576 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:11,740 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:11,905 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:12,092 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:12,286 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:12,466 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:12,631 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:12,793 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:12,957 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:13,121 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:13,284 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:13,445 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:13,613 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:13,784 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:13,950 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:14,127 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:14,308 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:14,492 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:14,671 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:14,835 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:15,005 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:15,170 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:15,333 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:15,503 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:15,693 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:16,895 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:17,062 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:17,251 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:17,462 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:17,643 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:17,809 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:17,979 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:18,143 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:18,311 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:18,477 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:18,644 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:18,822 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:18,996 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:19,175 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:19,367 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:19,561 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:19,751 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:19,938 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:20,100 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:20,269 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:20,433 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:20,594 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:20,791 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:20,958 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:21,126 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:21,289 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:21,480 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:21,671 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:21,859 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:22,020 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:22,182 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:22,344 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:22,514 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:22,683 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:22,849 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:23,019 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:23,186 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:23,355 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:23,549 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:23,746 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:23,935 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:24,106 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:24,271 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:24,435 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:24,600 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:24,768 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:24,931 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:25,096 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:25,280 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:25,452 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:25,647 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:25,831 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:26,011 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:26,180 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:26,345 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:26,512 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:26,678 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:26,843 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:27,004 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:27,179 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:27,341 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:27,505 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:27,689 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:27,905 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:28,176 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:28,414 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:28,631 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:28,800 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:28,963 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:29,133 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:29,300 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:29,483 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:29,786 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:30,028 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:30,289 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:30,524 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:30,711 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:30,879 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:31,058 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:31,261 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:31,437 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:31,610 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:31,785 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:31,961 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:32,134 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:32,308 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:32,510 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:32,758 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:33,016 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:33,270 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:33,522 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:33,804 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:34,083 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:34,316 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:34,520 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:34,727 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:34,929 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:35,103 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:35,295 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:35,492 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:35,680 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:35,842 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:36,006 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:36,172 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:36,344 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:36,515 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:36,719 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:36,893 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:37,070 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:37,248 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:37,445 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:37,649 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:37,835 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:38,005 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:38,173 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:38,348 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:38,517 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:38,697 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:38,871 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:39,043 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:39,215 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:39,388 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:39,586 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:39,781 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:39,975 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:40,143 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:40,317 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:40,491 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:40,671 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:40,847 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:41,016 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:41,196 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:41,404 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:41,621 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:41,843 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:42,037 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:42,222 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:42,390 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:42,551 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:42,719 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:42,882 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:43,050 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:43,221 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:43,422 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:43,678 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:43,976 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:44,296 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:44,541 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:44,763 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:44,944 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:45,212 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:45,486 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:45,747 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:45,942 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:46,161 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:46,348 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:46,519 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:46,686 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:46,897 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:47,115 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:47,309 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:47,494 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:47,725 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:47,957 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:48,162 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:48,330 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:48,492 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:48,654 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:48,818 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:50,033 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:50,221 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:50,411 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:50,623 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:50,806 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:50,974 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:51,144 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:51,341 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:51,507 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:51,702 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:51,891 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:52,071 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:52,256 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:52,455 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:52,647 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:52,884 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:53,133 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:53,362 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:53,554 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:53,727 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:53,926 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:54,094 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:54,255 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:54,420 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:54,589 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:54,776 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:54,962 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:55,171 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:55,332 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:55,501 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:55,670 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:55,839 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:56,006 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:56,172 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:56,342 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:56,515 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:56,688 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:56,875 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:57,064 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:57,261 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:57,430 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:57,609 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:57,786 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:57,966 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:58,132 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:58,288 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:58,467 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:58,643 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:58,815 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:58,995 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:59,183 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:59,365 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:59,533 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:59,704 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:16:59,864 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:17:00,058 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:17:00,288 - root - INFO - Using cached node features for 69637 nodes
+2025-08-04 11:17:00,373 - root - INFO - Built 286 sliding windows for day 7
+2025-08-04 11:17:00,379 - root - INFO - Test day 7: 286 windows
+2025-08-04 11:17:00,381 - root - INFO - Built 552 testing graphs
+2025-08-04 11:17:00,394 - root - INFO - Saved KAIROS checkpoint: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/checkpoints/kairos_preprocessing_checkpoint.json
+2025-08-04 11:17:00,395 - root - INFO - Testing graphs completed: 552 graphs
+2025-08-04 11:17:00,395 - root - INFO - Generating training data with graph-sequence pairs
+2025-08-04 11:17:00,396 - root - WARNING - Failed to load node metadata: [Errno 2] No such file or directory: '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/node_features.pkl'
+2025-08-04 11:17:02,234 - root - INFO - Processed 10/108 time window graphs, generated 70 graph-sequence pairs so far
+2025-08-04 11:17:04,247 - root - INFO - Processed 20/108 time window graphs, generated 140 graph-sequence pairs so far
+2025-08-04 11:17:05,778 - root - INFO - Processed 30/108 time window graphs, generated 210 graph-sequence pairs so far
+2025-08-04 11:17:07,630 - root - INFO - Processed 40/108 time window graphs, generated 280 graph-sequence pairs so far
+2025-08-04 11:17:09,709 - root - INFO - Processed 50/108 time window graphs, generated 350 graph-sequence pairs so far
+2025-08-04 11:17:11,899 - root - INFO - Processed 60/108 time window graphs, generated 420 graph-sequence pairs so far
+2025-08-04 11:17:13,370 - root - INFO - Processed 70/108 time window graphs, generated 490 graph-sequence pairs so far
+2025-08-04 11:17:14,974 - root - INFO - Processed 80/108 time window graphs, generated 560 graph-sequence pairs so far
+2025-08-04 11:17:16,844 - root - INFO - Processed 90/108 time window graphs, generated 630 graph-sequence pairs so far
+2025-08-04 11:17:18,853 - root - INFO - Processed 100/108 time window graphs, generated 700 graph-sequence pairs so far
+2025-08-04 11:17:20,984 - root - INFO - Saved KAIROS checkpoint: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/checkpoints/kairos_preprocessing_checkpoint.json
+2025-08-04 11:17:20,985 - root - INFO - Training data completed: 756 total graph-sequence pairs from 108 time window graphs
+2025-08-04 11:17:20,985 - root - INFO - Generating testing sequences
+2025-08-04 11:17:24,715 - root - INFO - Testing sequence 50/552 generated
+2025-08-04 11:17:27,332 - root - INFO - Testing sequence 100/552 generated
+2025-08-04 11:17:30,387 - root - INFO - Testing sequence 150/552 generated
+2025-08-04 11:17:36,613 - root - INFO - Testing sequence 200/552 generated
+2025-08-04 11:17:40,736 - root - INFO - Testing sequence 250/552 generated
+2025-08-04 11:17:44,443 - root - INFO - Testing sequence 300/552 generated
+2025-08-04 11:17:46,952 - root - INFO - Testing sequence 350/552 generated
+2025-08-04 11:17:50,924 - root - INFO - Testing sequence 400/552 generated
+2025-08-04 11:17:57,622 - root - INFO - Testing sequence 450/552 generated
+2025-08-04 11:18:03,942 - root - INFO - Testing sequence 500/552 generated
+2025-08-04 11:18:07,395 - root - INFO - Testing sequence 550/552 generated
+2025-08-04 11:18:07,870 - root - INFO - Saved KAIROS checkpoint: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/checkpoints/kairos_preprocessing_checkpoint.json
+2025-08-04 11:18:07,870 - root - INFO - Testing sequences completed: 552 sequences
+2025-08-04 11:18:07,871 - root - INFO - Creating time window-based dataset
+2025-08-04 11:18:07,871 - root - INFO - Creating time window-based dataset
+2025-08-04 11:18:07,886 - root - INFO - Time window dataset created: 756 train pairs, 552 test graphs
+2025-08-04 11:18:07,888 - root - INFO - Saving final dataset to cache
+2025-08-04 11:18:14,880 - root - INFO - Cached data saved to /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-04 11:18:14,883 - root - INFO - KAIROS preprocessing checkpoint cleared
+2025-08-04 11:18:14,884 - root - INFO - KAIROS-style preprocessing complete: 108 train, 552 test
+2025-08-04 11:18:14,886 - __main__ - INFO - Training pairs: 756
+2025-08-04 11:18:14,888 - __main__ - INFO - Test graphs: 552
+2025-08-04 11:18:14,888 - __main__ - INFO - Test sequences: 552
+2025-08-04 11:18:14,889 - __main__ - INFO - Test labels: 552
+2025-08-04 11:18:14,889 - __main__ - INFO - Vocabulary size: 156
+2025-08-04 11:18:14,889 - __main__ - INFO - Step 2: Model configuration
+2025-08-04 11:18:14,889 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-04 11:18:14,890 - __main__ - INFO - Step 3: Model initialization
+2025-08-04 11:18:16,077 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-04 11:18:16,078 - __main__ - INFO - TGN parameters: 227,888
+2025-08-04 11:18:16,078 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-04 11:18:16,079 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-04 11:18:16,079 - __main__ - INFO - Step 4: Data loader creation
+2025-08-04 11:18:16,080 - __main__ - INFO - Data loader info: {'train_size': 756, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-04 11:18:16,080 - __main__ - INFO - Step 5: Training setup
+2025-08-04 11:18:16,081 - __main__ - INFO - Vocab info set to model
+2025-08-04 11:18:16,571 - __main__ - INFO - Step 6: Training execution
+2025-08-04 11:18:16,571 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-04 11:18:16,571 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-04 11:18:16,573 - training.trainer - INFO - Training with 108 time windows
+2025-08-04 11:18:16,573 - training.trainer - INFO - Processing 108 time windows
+2025-08-04 11:35:33,343 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-04 11:35:33,343 - __main__ - INFO - Experiment directory: ./experiments/time_window_30min
+2025-08-04 11:35:33,343 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': 'time_window_30min', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cuda', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-04 11:35:33,344 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-04 11:35:33,347 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 11:35:33,347 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-04 11:35:33,352 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-04 11:35:33,358 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-04 11:35:33,358 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-04 11:35:33,358 - root - INFO - Loading cached KAIROS-style data
+2025-08-04 11:35:39,457 - root - INFO - Cached data loaded from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-04 11:35:39,459 - __main__ - INFO - Training pairs: 756
+2025-08-04 11:35:39,459 - __main__ - INFO - Test graphs: 552
+2025-08-04 11:35:39,460 - __main__ - INFO - Test sequences: 552
+2025-08-04 11:35:39,460 - __main__ - INFO - Test labels: 552
+2025-08-04 11:35:39,460 - __main__ - INFO - Vocabulary size: 156
+2025-08-04 11:35:39,460 - __main__ - INFO - Step 2: Model configuration
+2025-08-04 11:35:39,461 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-04 11:35:39,463 - __main__ - INFO - Step 3: Model initialization
+2025-08-04 11:35:39,627 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-04 11:35:39,627 - __main__ - INFO - TGN parameters: 227,888
+2025-08-04 11:35:39,628 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-04 11:35:39,628 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-04 11:35:39,628 - __main__ - INFO - Step 4: Data loader creation
+2025-08-04 11:35:39,629 - __main__ - INFO - Data loader info: {'train_size': 756, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-04 11:35:39,629 - __main__ - INFO - Step 5: Training setup
+2025-08-04 11:35:39,629 - __main__ - INFO - Vocab info set to model
+2025-08-04 11:35:39,829 - __main__ - INFO - Step 6: Training execution
+2025-08-04 11:35:39,830 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-04 11:35:39,830 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-04 11:35:39,832 - training.trainer - INFO - Training with 108 time windows
+2025-08-04 11:35:39,833 - training.trainer - INFO - Processing 108 time windows
+2025-08-04 11:42:18,783 - __main__ - ERROR - Training failed: 'CrossGuardV2' object has no attribute 'config'
+2025-08-04 11:42:19,188 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 250, in main
+    training_history = trainer.train(
+                       ^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 391, in train
+    train_metrics = self.train_epoch(data_loader)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 145, in train_epoch
+    results = self.model.forward_sequential_time_windows(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 118, in forward_sequential_time_windows
+    sequence_data = self._prepare_sequence_data(sequence_tokens)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 163, in _prepare_sequence_data
+    max_length = getattr(self.config, 'transformer_max_seq_length', 512)
+                         ^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1931, in __getattr__
+    raise AttributeError(
+AttributeError: 'CrossGuardV2' object has no attribute 'config'
+
+2025-08-04 11:45:29,793 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-04 11:45:29,793 - __main__ - INFO - Experiment directory: ./experiments/time_window_30min
+2025-08-04 11:45:29,794 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': 'time_window_30min', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cuda', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-04 11:45:29,794 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-04 11:45:29,794 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 11:45:29,794 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-04 11:45:29,794 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-04 11:45:29,800 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-04 11:45:29,800 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-04 11:45:29,801 - root - INFO - Loading cached KAIROS-style data
+2025-08-04 11:45:40,164 - root - INFO - Cached data loaded from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-04 11:45:40,165 - __main__ - INFO - Training pairs: 756
+2025-08-04 11:45:40,165 - __main__ - INFO - Test graphs: 552
+2025-08-04 11:45:40,165 - __main__ - INFO - Test sequences: 552
+2025-08-04 11:45:40,165 - __main__ - INFO - Test labels: 552
+2025-08-04 11:45:40,166 - __main__ - INFO - Vocabulary size: 156
+2025-08-04 11:45:40,166 - __main__ - INFO - Step 2: Model configuration
+2025-08-04 11:45:40,166 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-04 11:45:40,168 - __main__ - INFO - Step 3: Model initialization
+2025-08-04 11:45:40,285 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-04 11:45:40,286 - __main__ - INFO - TGN parameters: 227,888
+2025-08-04 11:45:40,287 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-04 11:45:40,287 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-04 11:45:40,287 - __main__ - INFO - Step 4: Data loader creation
+2025-08-04 11:45:40,288 - __main__ - INFO - Data loader info: {'train_size': 756, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-04 11:45:40,288 - __main__ - INFO - Step 5: Training setup
+2025-08-04 11:45:40,288 - __main__ - INFO - Vocab info set to model
+2025-08-04 11:45:40,457 - __main__ - INFO - Step 6: Training execution
+2025-08-04 11:45:40,457 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-04 11:45:40,457 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-04 11:45:40,459 - training.trainer - INFO - Training with 108 time windows
+2025-08-04 11:45:40,459 - training.trainer - INFO - Processing 108 time windows
+2025-08-04 11:52:05,420 - __main__ - ERROR - Training failed: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu! (when checking argument for argument index in method wrapper_CUDA__index_select)
+2025-08-04 11:52:05,506 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 250, in main
+    training_history = trainer.train(
+                       ^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 391, in train
+    train_metrics = self.train_epoch(data_loader)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 145, in train_epoch
+    results = self.model.forward_sequential_time_windows(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 121, in forward_sequential_time_windows
+    sequence_outputs = self.transformer_branch(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/transformer_branch.py", line 224, in forward
+    token_embeddings = self.token_embedding(masked_input_ids)  # [batch, seq_len, hidden_dim]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/sparse.py", line 190, in forward
+    return F.embedding(
+           ^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/functional.py", line 2551, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu! (when checking argument for argument index in method wrapper_CUDA__index_select)
+
+2025-08-04 11:58:53,580 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-04 11:58:53,580 - __main__ - INFO - Experiment directory: ./experiments/time_window_30min
+2025-08-04 11:58:53,581 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': 'time_window_30min', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cuda', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-04 11:58:53,582 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-04 11:58:53,582 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 11:58:53,582 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-04 11:58:53,582 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-04 11:58:53,588 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-04 11:58:53,588 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-04 11:58:53,589 - root - INFO - Loading cached KAIROS-style data
+2025-08-04 11:59:02,057 - root - INFO - Cached data loaded from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-04 11:59:02,059 - __main__ - INFO - Training pairs: 756
+2025-08-04 11:59:02,059 - __main__ - INFO - Test graphs: 552
+2025-08-04 11:59:02,060 - __main__ - INFO - Test sequences: 552
+2025-08-04 11:59:02,060 - __main__ - INFO - Test labels: 552
+2025-08-04 11:59:02,060 - __main__ - INFO - Vocabulary size: 156
+2025-08-04 11:59:02,060 - __main__ - INFO - Step 2: Model configuration
+2025-08-04 11:59:02,061 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-04 11:59:02,062 - __main__ - INFO - Step 3: Model initialization
+2025-08-04 11:59:02,193 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-04 11:59:02,194 - __main__ - INFO - TGN parameters: 227,888
+2025-08-04 11:59:02,195 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-04 11:59:02,195 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-04 11:59:02,195 - __main__ - INFO - Step 4: Data loader creation
+2025-08-04 11:59:02,196 - __main__ - INFO - Data loader info: {'train_size': 756, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-04 11:59:02,196 - __main__ - INFO - Step 5: Training setup
+2025-08-04 11:59:02,197 - __main__ - INFO - Vocab info set to model
+2025-08-04 11:59:02,391 - __main__ - INFO - Step 6: Training execution
+2025-08-04 11:59:02,392 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-04 11:59:02,392 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-04 11:59:02,394 - training.trainer - INFO - Training with 108 time windows
+2025-08-04 11:59:02,395 - training.trainer - INFO - Processing 108 time windows
+2025-08-04 12:05:33,336 - __main__ - ERROR - Training failed: expected self and mask to be on the same device, but got mask on cuda:0 and self on cpu
+2025-08-04 12:05:33,350 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 250, in main
+    training_history = trainer.train(
+                       ^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 391, in train
+    train_metrics = self.train_epoch(data_loader)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 145, in train_epoch
+    results = self.model.forward_sequential_time_windows(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 121, in forward_sequential_time_windows
+    sequence_outputs = self.transformer_branch(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/transformer_branch.py", line 218, in forward
+    masked_input_ids, mlm_labels = self.mask_tokens_for_mlm(input_ids)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/transformer_branch.py", line 185, in mask_tokens_for_mlm
+    probability_matrix.masked_fill_(padding_mask, value=0.0)
+RuntimeError: expected self and mask to be on the same device, but got mask on cuda:0 and self on cpu
+
+2025-08-04 12:15:11,374 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-04 12:15:11,375 - __main__ - INFO - Experiment directory: ./experiments/time_window_30min
+2025-08-04 12:15:11,376 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': 'time_window_30min', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cuda', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-04 12:15:11,376 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-04 12:15:11,377 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 12:15:11,377 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-04 12:15:11,377 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-04 12:15:11,383 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-04 12:15:11,384 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-04 12:15:11,385 - root - INFO - Loading cached KAIROS-style data
+2025-08-04 12:15:17,879 - root - INFO - Cached data loaded from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-04 12:15:17,880 - __main__ - INFO - Training pairs: 756
+2025-08-04 12:15:17,881 - __main__ - INFO - Test graphs: 552
+2025-08-04 12:15:17,882 - __main__ - INFO - Test sequences: 552
+2025-08-04 12:15:17,882 - __main__ - INFO - Test labels: 552
+2025-08-04 12:15:17,882 - __main__ - INFO - Vocabulary size: 156
+2025-08-04 12:15:17,883 - __main__ - INFO - Step 2: Model configuration
+2025-08-04 12:15:17,883 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-04 12:15:17,887 - __main__ - INFO - Step 3: Model initialization
+2025-08-04 12:15:18,021 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-04 12:15:18,022 - __main__ - INFO - TGN parameters: 227,888
+2025-08-04 12:15:18,023 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-04 12:15:18,023 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-04 12:15:18,024 - __main__ - INFO - Step 4: Data loader creation
+2025-08-04 12:15:18,024 - __main__ - INFO - Data loader info: {'train_size': 756, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-04 12:15:18,025 - __main__ - INFO - Step 5: Training setup
+2025-08-04 12:15:18,025 - __main__ - INFO - Vocab info set to model
+2025-08-04 12:15:18,231 - __main__ - INFO - Step 6: Training execution
+2025-08-04 12:15:18,231 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-04 12:15:18,232 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-04 12:15:18,235 - training.trainer - INFO - Training with 108 time windows
+2025-08-04 12:15:18,236 - training.trainer - INFO - Processing 108 time windows
+2025-08-04 12:21:46,856 - __main__ - ERROR - Training failed: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+2025-08-04 12:21:46,865 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 250, in main
+    training_history = trainer.train(
+                       ^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 391, in train
+    train_metrics = self.train_epoch(data_loader)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 145, in train_epoch
+    results = self.model.forward_sequential_time_windows(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 121, in forward_sequential_time_windows
+    sequence_outputs = self.transformer_branch(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/transformer_branch.py", line 218, in forward
+    masked_input_ids, mlm_labels = self.mask_tokens_for_mlm(input_ids)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/transformer_branch.py", line 191, in mask_tokens_for_mlm
+    indices_replaced = torch.bernoulli(torch.full(input_ids.shape, 0.8)).bool() & masked_indices
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+
+2025-08-04 12:36:22,045 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-04 12:36:22,047 - __main__ - INFO - Experiment directory: ./experiments/time_window_30min
+2025-08-04 12:36:22,047 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': 'time_window_30min', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cuda', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-04 12:36:22,048 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-04 12:36:22,048 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 12:36:22,049 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-04 12:36:22,049 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-04 12:36:22,058 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-04 12:36:22,058 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-04 12:36:22,059 - root - INFO - Loading cached KAIROS-style data
+2025-08-04 12:36:30,088 - root - INFO - Cached data loaded from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-04 12:36:30,090 - __main__ - INFO - Training pairs: 756
+2025-08-04 12:36:30,090 - __main__ - INFO - Test graphs: 552
+2025-08-04 12:36:30,090 - __main__ - INFO - Test sequences: 552
+2025-08-04 12:36:30,090 - __main__ - INFO - Test labels: 552
+2025-08-04 12:36:30,091 - __main__ - INFO - Vocabulary size: 156
+2025-08-04 12:36:30,091 - __main__ - INFO - Step 2: Model configuration
+2025-08-04 12:36:30,091 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-04 12:36:30,093 - __main__ - INFO - Step 3: Model initialization
+2025-08-04 12:36:30,223 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-04 12:36:30,224 - __main__ - INFO - TGN parameters: 227,888
+2025-08-04 12:36:30,225 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-04 12:36:30,225 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-04 12:36:30,225 - __main__ - INFO - Step 4: Data loader creation
+2025-08-04 12:36:30,226 - __main__ - INFO - Data loader info: {'train_size': 756, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-04 12:36:30,226 - __main__ - INFO - Step 5: Training setup
+2025-08-04 12:36:30,226 - __main__ - INFO - Vocab info set to model
+2025-08-04 12:36:30,441 - __main__ - INFO - Step 6: Training execution
+2025-08-04 12:36:30,441 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-04 12:36:30,441 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-04 12:36:30,443 - training.trainer - INFO - Training with 108 time windows
+2025-08-04 12:36:30,444 - training.trainer - INFO - Processing 108 time windows
+2025-08-04 12:45:21,047 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-04 12:45:21,048 - __main__ - INFO - Experiment directory: ./experiments/time_window_30min
+2025-08-04 12:45:21,048 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': 'time_window_30min', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cuda', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-04 12:45:21,049 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-04 12:45:21,049 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 12:45:21,050 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-04 12:45:21,050 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-04 12:45:21,061 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-04 12:45:21,062 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-04 12:45:21,065 - root - INFO - Loading cached KAIROS-style data
+2025-08-04 12:45:27,496 - root - INFO - Cached data loaded from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-04 12:45:27,498 - __main__ - INFO - Training pairs: 756
+2025-08-04 12:45:27,498 - __main__ - INFO - Test graphs: 552
+2025-08-04 12:45:27,498 - __main__ - INFO - Test sequences: 552
+2025-08-04 12:45:27,498 - __main__ - INFO - Test labels: 552
+2025-08-04 12:45:27,498 - __main__ - INFO - Vocabulary size: 156
+2025-08-04 12:45:27,498 - __main__ - INFO - Step 2: Model configuration
+2025-08-04 12:45:27,499 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-04 12:45:27,502 - __main__ - INFO - Step 3: Model initialization
+2025-08-04 12:45:27,620 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-04 12:45:27,621 - __main__ - INFO - TGN parameters: 227,888
+2025-08-04 12:45:27,621 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-04 12:45:27,621 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-04 12:45:27,622 - __main__ - INFO - Step 4: Data loader creation
+2025-08-04 12:45:27,622 - __main__ - INFO - Data loader info: {'train_size': 756, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-04 12:45:27,623 - __main__ - INFO - Step 5: Training setup
+2025-08-04 12:45:27,623 - __main__ - INFO - Vocab info set to model
+2025-08-04 12:45:27,803 - __main__ - INFO - Step 6: Training execution
+2025-08-04 12:45:27,803 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-04 12:45:27,804 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-04 12:45:27,806 - training.trainer - INFO - Training with 108 time windows
+2025-08-04 12:45:27,806 - training.trainer - INFO - Processing 108 time windows
+2025-08-04 12:51:54,997 - __main__ - ERROR - Training failed: Dimension out of range (expected to be in range of [-1, 0], but got 1)
+2025-08-04 12:51:55,141 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 250, in main
+    training_history = trainer.train(
+                       ^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 391, in train
+    train_metrics = self.train_epoch(data_loader)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 145, in train_epoch
+    results = self.model.forward_sequential_time_windows(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 129, in forward_sequential_time_windows
+    fusion_outputs = self.cross_modal_fusion(graph_result, sequence_outputs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/cross_modal_fusion.py", line 299, in forward
+    graph_proj, sequence_proj = fusion_module(graph_proj, sequence_proj)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/cross_modal_fusion.py", line 60, in forward
+    graph_attended, _ = self.graph_to_seq_attention(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 1336, in forward
+    query, key = (x.transpose(1, 0) for x in (query, key))
+    ^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 1336, in <genexpr>
+    query, key = (x.transpose(1, 0) for x in (query, key))
+                  ^^^^^^^^^^^^^^^^^
+IndexError: Dimension out of range (expected to be in range of [-1, 0], but got 1)
+
+2025-08-04 13:00:04,447 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-04 13:00:04,448 - __main__ - INFO - Experiment directory: ./experiments/time_window_30min
+2025-08-04 13:00:04,448 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': 'time_window_30min', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cuda', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-04 13:00:04,449 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-04 13:00:04,449 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 13:00:04,449 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-04 13:00:04,449 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-04 13:00:04,456 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-04 13:00:04,456 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-04 13:00:04,458 - root - INFO - Loading cached KAIROS-style data
+2025-08-04 13:00:11,299 - root - INFO - Cached data loaded from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-04 13:00:11,300 - __main__ - INFO - Training pairs: 756
+2025-08-04 13:00:11,301 - __main__ - INFO - Test graphs: 552
+2025-08-04 13:00:11,301 - __main__ - INFO - Test sequences: 552
+2025-08-04 13:00:11,301 - __main__ - INFO - Test labels: 552
+2025-08-04 13:00:11,302 - __main__ - INFO - Vocabulary size: 156
+2025-08-04 13:00:11,302 - __main__ - INFO - Step 2: Model configuration
+2025-08-04 13:00:11,303 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-04 13:00:11,310 - __main__ - INFO - Step 3: Model initialization
+2025-08-04 13:00:11,445 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-04 13:00:11,445 - __main__ - INFO - TGN parameters: 227,888
+2025-08-04 13:00:11,445 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-04 13:00:11,446 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-04 13:00:11,446 - __main__ - INFO - Step 4: Data loader creation
+2025-08-04 13:00:11,447 - __main__ - INFO - Data loader info: {'train_size': 756, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-04 13:00:11,447 - __main__ - INFO - Step 5: Training setup
+2025-08-04 13:00:11,447 - __main__ - INFO - Vocab info set to model
+2025-08-04 13:00:11,628 - __main__ - INFO - Step 6: Training execution
+2025-08-04 13:00:11,629 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-04 13:00:11,629 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-04 13:00:11,631 - training.trainer - INFO - Training with 108 time windows
+2025-08-04 13:00:11,631 - training.trainer - INFO - Processing 108 time windows
+2025-08-04 13:06:38,252 - __main__ - ERROR - Training failed: self must be a matrix
+2025-08-04 13:06:38,364 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 250, in main
+    training_history = trainer.train(
+                       ^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 391, in train
+    train_metrics = self.train_epoch(data_loader)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 145, in train_epoch
+    results = self.model.forward_sequential_time_windows(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 129, in forward_sequential_time_windows
+    fusion_outputs = self.cross_modal_fusion(graph_result, sequence_outputs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/cross_modal_fusion.py", line 332, in forward
+    consistency_loss = self.consistency_loss(graph_embedding, sequence_embedding)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/cross_modal_fusion.py", line 212, in forward
+    all_similarities = torch.mm(graph_norm, sequence_norm.t()) / self.temperature
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: self must be a matrix
+

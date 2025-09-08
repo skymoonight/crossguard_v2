@@ -1,0 +1,77 @@
+2025-08-05 18:28:00,051 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-05 18:28:00,052 - __main__ - INFO - Experiment directory: ./experiments/reconstruction_fixed_final
+2025-08-05 18:28:00,052 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 5, 'output_dir': './experiments', 'experiment_name': 'reconstruction_fixed_final', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'auto', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-05 18:28:00,053 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-05 18:28:00,054 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-05 18:28:00,054 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-05 18:28:00,054 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-05 18:28:00,060 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-05 18:28:00,060 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-05 18:28:00,061 - root - INFO - Loading cached KAIROS-style data
+2025-08-05 18:28:07,069 - root - INFO - Cached data loaded from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-05 18:28:07,071 - __main__ - INFO - Training pairs: 756
+2025-08-05 18:28:07,071 - __main__ - INFO - Test graphs: 552
+2025-08-05 18:28:07,072 - __main__ - INFO - Test sequences: 552
+2025-08-05 18:28:07,072 - __main__ - INFO - Test labels: 552
+2025-08-05 18:28:07,072 - __main__ - INFO - Vocabulary size: 156
+2025-08-05 18:28:07,072 - __main__ - INFO - Step 2: Model configuration
+2025-08-05 18:28:07,073 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-05 18:28:07,075 - __main__ - INFO - Step 3: Model initialization
+2025-08-05 18:28:07,199 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-05 18:28:07,200 - __main__ - INFO - TGN parameters: 227,888
+2025-08-05 18:28:07,200 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-05 18:28:07,201 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-05 18:28:07,201 - __main__ - INFO - Step 4: Data loader creation
+2025-08-05 18:28:07,202 - __main__ - INFO - Data loader info: {'train_size': 108, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-05 18:28:07,202 - __main__ - INFO - Step 5: Training setup
+2025-08-05 18:28:07,202 - __main__ - INFO - Vocab info set to model
+2025-08-05 18:28:07,401 - __main__ - INFO - Step 6: Training execution
+2025-08-05 18:28:07,401 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-05 18:28:07,401 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-05 18:28:07,403 - training.trainer - INFO - Training with 108 graph groups
+2025-08-05 21:03:10,246 - training.trainer - INFO - Epoch 0
+2025-08-05 21:03:10,249 - training.trainer - INFO - Train - Total: nan, Recon: 0.0000, Consist: 0.5000
+2025-08-05 21:03:10,251 - training.trainer - INFO - Val   - Total: 0.0000, Recon: 0.0000, Threshold: 0.5000
+2025-08-05 21:03:10,254 - training.trainer - WARNING - Monitor loss is NaN/Inf: nan, skipping best model update
+2025-08-05 21:03:11,942 - training.trainer - INFO - Training completed
+2025-08-05 21:03:11,942 - __main__ - INFO - Training completed successfully
+2025-08-05 21:03:11,942 - __main__ - INFO - Step 7: Final evaluation
+2025-08-05 21:03:20,195 - __main__ - ERROR - Training failed: CUDA error: device-side assert triggered
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+2025-08-05 21:03:20,208 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 264, in main
+    results = evaluator.evaluate_model(data_loader, save_dir=eval_dir)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/evaluator.py", line 45, in evaluate_model
+    all_data = self._collect_evaluation_data(data_loader)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/evaluator.py", line 100, in _collect_evaluation_data
+    outputs = self.model(graph, seq_data, return_detailed=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 51, in forward
+    graph_outputs = self.tgn_branch(
+                    ^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/venv_crossguard/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/tgn_branch.py", line 358, in forward
+    torch.tensor([src_id, dst_id], device=device),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: device-side assert triggered
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+

@@ -1,0 +1,137 @@
+2025-08-04 13:28:30,886 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-04 13:28:30,886 - __main__ - INFO - Experiment directory: ./experiments/batch_structure_fixed
+2025-08-04 13:28:30,887 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': 'batch_structure_fixed', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cuda', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-04 13:28:30,887 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-04 13:28:30,888 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 13:28:30,888 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-04 13:28:30,888 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-04 13:28:30,893 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-04 13:28:30,894 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-04 13:28:30,895 - root - INFO - Loading cached KAIROS-style data
+2025-08-04 13:28:37,407 - root - INFO - Cached data loaded from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-04 13:28:37,409 - __main__ - INFO - Training pairs: 756
+2025-08-04 13:28:37,409 - __main__ - INFO - Test graphs: 552
+2025-08-04 13:28:37,409 - __main__ - INFO - Test sequences: 552
+2025-08-04 13:28:37,410 - __main__ - INFO - Test labels: 552
+2025-08-04 13:28:37,410 - __main__ - INFO - Vocabulary size: 156
+2025-08-04 13:28:37,410 - __main__ - INFO - Step 2: Model configuration
+2025-08-04 13:28:37,411 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-04 13:28:37,413 - __main__ - INFO - Step 3: Model initialization
+2025-08-04 13:28:37,546 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-04 13:28:37,547 - __main__ - INFO - TGN parameters: 227,888
+2025-08-04 13:28:37,547 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-04 13:28:37,548 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-04 13:28:37,548 - __main__ - INFO - Step 4: Data loader creation
+2025-08-04 13:28:37,549 - __main__ - INFO - Data loader info: {'train_size': 108, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-04 13:28:37,549 - __main__ - INFO - Step 5: Training setup
+2025-08-04 13:28:37,549 - __main__ - INFO - Vocab info set to model
+2025-08-04 13:28:37,737 - __main__ - INFO - Step 6: Training execution
+2025-08-04 13:28:37,737 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-04 13:28:37,737 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-04 13:28:37,739 - training.trainer - INFO - Training with 756 graph groups
+2025-08-04 13:28:37,741 - __main__ - ERROR - Training failed: 'sequences'
+2025-08-04 13:28:37,742 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 250, in main
+    training_history = trainer.train(
+                       ^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 386, in train
+    train_metrics = self.train_epoch(data_loader)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 132, in train_epoch
+    sequences = batch_item['sequences']  # 여러 시퀀스 리스트
+                ~~~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'sequences'
+
+2025-08-04 13:42:40,334 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-04 13:42:40,334 - __main__ - INFO - Experiment directory: ./experiments/batch_structure_fixed
+2025-08-04 13:42:40,335 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': 'batch_structure_fixed', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cuda', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-04 13:42:40,335 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-04 13:42:40,336 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 13:42:40,337 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-04 13:42:40,338 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-04 13:42:40,417 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-04 13:42:40,422 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-04 13:42:40,443 - root - INFO - Loading cached KAIROS-style data
+2025-08-04 13:42:46,617 - root - INFO - Cached data loaded from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-04 13:42:46,619 - __main__ - INFO - Training pairs: 756
+2025-08-04 13:42:46,619 - __main__ - INFO - Test graphs: 552
+2025-08-04 13:42:46,619 - __main__ - INFO - Test sequences: 552
+2025-08-04 13:42:46,619 - __main__ - INFO - Test labels: 552
+2025-08-04 13:42:46,619 - __main__ - INFO - Vocabulary size: 156
+2025-08-04 13:42:46,619 - __main__ - INFO - Step 2: Model configuration
+2025-08-04 13:42:46,619 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-04 13:42:46,621 - __main__ - INFO - Step 3: Model initialization
+2025-08-04 13:42:46,741 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-04 13:42:46,742 - __main__ - INFO - TGN parameters: 227,888
+2025-08-04 13:42:46,742 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-04 13:42:46,743 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-04 13:42:46,743 - __main__ - INFO - Step 4: Data loader creation
+2025-08-04 13:42:46,743 - __main__ - INFO - Data loader info: {'train_size': 108, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-04 13:42:46,744 - __main__ - INFO - Step 5: Training setup
+2025-08-04 13:42:46,744 - __main__ - INFO - Vocab info set to model
+2025-08-04 13:42:46,913 - __main__ - INFO - Step 6: Training execution
+2025-08-04 13:42:46,914 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-04 13:42:46,914 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-04 13:42:46,915 - __main__ - ERROR - Training failed: 'CrossGuardDataLoader' object has no attribute 'dataset'
+2025-08-04 13:42:46,917 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 250, in main
+    training_history = trainer.train(
+                       ^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 387, in train
+    train_metrics = self.train_epoch(data_loader)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 111, in train_epoch
+    train_dataset = data_loader.dataset
+                    ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CrossGuardDataLoader' object has no attribute 'dataset'
+
+2025-08-04 13:45:18,810 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-04 13:45:18,811 - __main__ - INFO - Experiment directory: ./experiments/batch_structure_fixed
+2025-08-04 13:45:18,811 - __main__ - INFO - Arguments: {'data_path': './dataset/cadets-e3', 'cache_path': None, 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 1, 'batch_size': 4, 'gradient_accumulation_steps': 4, 'learning_rate': 0.0001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': './experiments', 'experiment_name': 'batch_structure_fixed', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': False, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'cuda', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-04 13:45:18,812 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-04 13:45:18,812 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-04 13:45:18,812 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-04 13:45:18,812 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-04 13:45:18,819 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-04 13:45:18,819 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-04 13:45:18,820 - root - INFO - Loading cached KAIROS-style data
+2025-08-04 13:45:27,305 - root - INFO - Cached data loaded from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/config/../data/processed/kairos_style_cache.pkl
+2025-08-04 13:45:27,306 - __main__ - INFO - Training pairs: 756
+2025-08-04 13:45:27,307 - __main__ - INFO - Test graphs: 552
+2025-08-04 13:45:27,307 - __main__ - INFO - Test sequences: 552
+2025-08-04 13:45:27,307 - __main__ - INFO - Test labels: 552
+2025-08-04 13:45:27,307 - __main__ - INFO - Vocabulary size: 156
+2025-08-04 13:45:27,308 - __main__ - INFO - Step 2: Model configuration
+2025-08-04 13:45:27,308 - __main__ - INFO - Using batch_size=4 for time window training data
+2025-08-04 13:45:27,310 - __main__ - INFO - Step 3: Model initialization
+2025-08-04 13:45:27,444 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-04 13:45:27,444 - __main__ - INFO - TGN parameters: 227,888
+2025-08-04 13:45:27,445 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-04 13:45:27,445 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-04 13:45:27,445 - __main__ - INFO - Step 4: Data loader creation
+2025-08-04 13:45:27,446 - __main__ - INFO - Data loader info: {'train_size': 108, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-04 13:45:27,446 - __main__ - INFO - Step 5: Training setup
+2025-08-04 13:45:27,446 - __main__ - INFO - Vocab info set to model
+2025-08-04 13:45:27,624 - __main__ - INFO - Step 6: Training execution
+2025-08-04 13:45:27,624 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-04 13:45:27,624 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-04 13:45:27,626 - training.trainer - INFO - Training with 108 graph groups
+2025-08-04 13:46:20,725 - __main__ - ERROR - Training failed: zero-dimensional tensor (at position 0) cannot be concatenated
+2025-08-04 13:46:20,727 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 250, in main
+    training_history = trainer.train(
+                       ^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 387, in train
+    train_metrics = self.train_epoch(data_loader)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 139, in train_epoch
+    results = self.model.forward_batch(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 116, in forward_batch
+    combined_sequence_outputs = self._combine_sequence_outputs(batch_sequence_outputs)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 154, in _combine_sequence_outputs
+    combined[key] = torch.cat(tensors, dim=0)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: zero-dimensional tensor (at position 0) cannot be concatenated
+

@@ -1,0 +1,101 @@
+2025-08-06 14:35:36,546 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-06 14:35:36,551 - __main__ - INFO - Experiment directory: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/experiments/improved_sequences/improved_sequences
+2025-08-06 14:35:36,559 - __main__ - INFO - Arguments: {'data_path': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/dataset/cadets-e3', 'cache_path': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl', 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 50, 'batch_size': 32, 'gradient_accumulation_steps': 4, 'learning_rate': 0.001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/experiments/improved_sequences', 'experiment_name': 'improved_sequences', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': True, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'auto', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-06 14:35:36,561 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-06 14:35:36,564 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-06 14:35:36,571 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-06 14:35:36,577 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-06 14:35:36,585 - __main__ - ERROR - Training failed: [Errno 17] File exists: '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl'
+2025-08-06 14:35:36,626 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 139, in main
+    preprocessor = UnifiedPreprocessor(data_config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/preprocessing/unified_preprocessor.py", line 37, in __init__
+    os.makedirs(self.processed_data_path, exist_ok=True)
+  File "<frozen os>", line 225, in makedirs
+FileExistsError: [Errno 17] File exists: '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl'
+
+2025-08-06 14:40:20,383 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-06 14:40:20,383 - __main__ - INFO - Experiment directory: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/experiments/improved_sequences/improved_sequences
+2025-08-06 14:40:20,383 - __main__ - INFO - Arguments: {'data_path': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/dataset/cadets-e3', 'cache_path': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl', 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 50, 'batch_size': 32, 'gradient_accumulation_steps': 4, 'learning_rate': 0.001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/experiments/improved_sequences', 'experiment_name': 'improved_sequences', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': True, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'auto', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-06 14:40:20,384 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-06 14:40:20,384 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-06 14:40:20,385 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-06 14:40:20,385 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-06 14:40:20,390 - __main__ - ERROR - Training failed: [Errno 20] Not a directory: '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl/checkpoints'
+2025-08-06 14:40:20,395 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 139, in main
+    preprocessor = UnifiedPreprocessor(data_config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/preprocessing/unified_preprocessor.py", line 42, in __init__
+    os.makedirs(self.checkpoint_dir, exist_ok=True)
+  File "<frozen os>", line 225, in makedirs
+NotADirectoryError: [Errno 20] Not a directory: '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl/checkpoints'
+
+2025-08-06 14:42:18,681 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-06 14:42:18,681 - __main__ - INFO - Experiment directory: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/experiments/improved_sequences/improved_sequences
+2025-08-06 14:42:18,681 - __main__ - INFO - Arguments: {'data_path': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/dataset/cadets-e3', 'cache_path': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl', 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 50, 'batch_size': 32, 'gradient_accumulation_steps': 4, 'learning_rate': 0.001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/experiments/improved_sequences', 'experiment_name': 'improved_sequences', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': True, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'auto', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-06 14:42:18,682 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-06 14:42:18,682 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-06 14:42:18,682 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-06 14:42:18,682 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-06 14:42:18,686 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-06 14:42:18,686 - root - INFO - Starting KAIROS-style preprocessing
+2025-08-06 14:42:18,688 - __main__ - ERROR - Training failed: [Errno 20] Not a directory: '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl/checkpoints'
+2025-08-06 14:42:18,690 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 140, in main
+    unified_data = preprocessor.preprocess_kairos_style(force_rebuild=args.force_preprocess)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/preprocessing/unified_preprocessor.py", line 288, in preprocess_kairos_style
+    checkpoint = self._load_kairos_checkpoint(checkpoint_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/preprocessing/unified_preprocessor.py", line 574, in _load_kairos_checkpoint
+    os.makedirs(os.path.dirname(checkpoint_path), exist_ok=True)
+  File "<frozen os>", line 225, in makedirs
+NotADirectoryError: [Errno 20] Not a directory: '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl/checkpoints'
+
+2025-08-06 14:55:38,641 - __main__ - INFO - === CrossGuard V2 Training Started ===
+2025-08-06 14:55:38,642 - __main__ - INFO - Experiment directory: /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/experiments/improved_sequences/improved_sequences
+2025-08-06 14:55:38,642 - __main__ - INFO - Arguments: {'data_path': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/dataset/cadets-e3', 'cache_path': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl', 'force_preprocess': False, 'model_config': None, 'fusion_method': 'attention', 'hidden_dim': 256, 'epochs': 50, 'batch_size': 32, 'gradient_accumulation_steps': 4, 'learning_rate': 0.001, 'weight_decay': 0.01, 'patience': 10, 'output_dir': '/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/experiments/improved_sequences', 'experiment_name': 'improved_sequences', 'save_every': 10, 'log_level': 'INFO', 'use_tensorboard': True, 'use_wandb': False, 'wandb_project': 'crossguard_v2', 'device': 'auto', 'num_workers': 4, 'evaluate_only': False, 'checkpoint_path': None}
+2025-08-06 14:55:38,642 - __main__ - INFO - Step 1: Data preprocessing
+2025-08-06 14:55:38,643 - root - INFO - KairosStylePreprocessor initialized with actual CADETS E3 structure
+2025-08-06 14:55:38,643 - root - INFO - CADETSSecurityFeatureExtractor initialized with actual CADETS patterns
+2025-08-06 14:55:38,643 - root - INFO - SequenceGenerator initialized with vocabulary size: 156
+2025-08-06 14:55:38,647 - root - INFO - UnifiedPreprocessor initialized successfully
+2025-08-06 14:55:38,648 - __main__ - INFO - Loading existing cache from /mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/data/processed/kairos_style_cache.pkl
+2025-08-06 14:55:45,998 - __main__ - INFO - Training pairs: 756
+2025-08-06 14:55:46,000 - __main__ - INFO - Test graphs: 552
+2025-08-06 14:55:46,000 - __main__ - INFO - Test sequences: 552
+2025-08-06 14:55:46,000 - __main__ - INFO - Test labels: 552
+2025-08-06 14:55:46,000 - __main__ - INFO - Vocabulary size: 156
+2025-08-06 14:55:46,000 - __main__ - INFO - Step 2: Model configuration
+2025-08-06 14:55:46,001 - __main__ - INFO - Using batch_size=32 for time window training data
+2025-08-06 14:55:46,004 - __main__ - INFO - Step 3: Model initialization
+2025-08-06 14:55:46,168 - __main__ - INFO - Total parameters: 50,995,608
+2025-08-06 14:55:46,169 - __main__ - INFO - TGN parameters: 227,888
+2025-08-06 14:55:46,169 - __main__ - INFO - Transformer parameters: 47,096,534
+2025-08-06 14:55:46,170 - __main__ - INFO - Fusion parameters: 3,671,186
+2025-08-06 14:55:46,171 - __main__ - INFO - Step 4: Data loader creation
+2025-08-06 14:55:46,172 - __main__ - INFO - Data loader info: {'train_size': 108, 'val_size': 0, 'test_size': 552, 'vocab_size': 156, 'max_seq_length': 512, 'security_features': 0}
+2025-08-06 14:55:46,173 - __main__ - INFO - Step 5: Training setup
+2025-08-06 14:55:46,174 - __main__ - INFO - Vocab info set to model
+2025-08-06 14:55:46,583 - __main__ - INFO - Step 6: Training execution
+2025-08-06 14:55:46,583 - training.trainer - INFO - Starting CrossGuard V2 training
+2025-08-06 14:55:46,584 - training.trainer - INFO - Model parameters: 50,995,608
+2025-08-06 14:55:46,585 - training.trainer - INFO - Training with 108 graph groups
+2025-08-06 14:56:43,396 - __main__ - ERROR - Training failed: Sizes of tensors must match except in dimension 0. Expected size 33 but got size 512 for tensor number 1 in the list.
+2025-08-06 14:56:43,399 - __main__ - ERROR - Traceback (most recent call last):
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/main_train.py", line 258, in main
+    training_history = trainer.train(
+                       ^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 387, in train
+    train_metrics = self.train_epoch(data_loader)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/training/trainer.py", line 139, in train_epoch
+    results = self.model.forward_batch(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/성수/대학원/개인연구/2025/kairos/crossguard_v2/models/crossguard_v2.py", line 116, in forward_batch
+    batch_input_ids = torch.cat(all_input_ids, dim=0)  # [batch_size, seq_len]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Sizes of tensors must match except in dimension 0. Expected size 33 but got size 512 for tensor number 1 in the list.
+
